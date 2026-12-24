@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block isi %}<h2>Mata kuliah</h2><div class="grid">{% for m in daftar %}<a class="card" href="{% url 'detail_matkul' m.pk %}"><h3>{{ m }}</h3><p class="muted">Semester {{ m.semester }}</p></a>{% empty %}<p class="empty">Belum ada konten.</p>{% endfor %}</div>{% endblock %}

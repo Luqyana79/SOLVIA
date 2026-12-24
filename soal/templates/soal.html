@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block isi %}<p class="crumb"><a href="{% url 'detail_matkul' s.topik.matkul.pk %}">{{ s.topik.matkul }}</a> / {{ s.topik.nama }}</p>
+<article class="solve"><span class="tag {{ s.tingkat }}">{{ s.tingkat }}</span><h1 class="pre">{{ s.teks }}</h1>
+<form method="post">{% csrf_token %}<div class="ansrow"><input name="jawaban" value="{{ st.isi }}" aria-label="Jawaban Anda" placeholder="Jawaban Anda"><button class="btn" name="aksi" value="jawab">Periksa jawaban</button></div>
+{% if st.isi %}<p class="msg {% if st.ok %}ok{% else %}no{% endif %}">{% if st.ok %}Benar!{% else %}Belum tepat. Coba lagi atau buka bantuan.{% endif %}</p>
+{% for h in hint %}<div class="hint">{{ h }}</div>{% endfor %}{% for l in langkah %}<div class="step"><b>Langkah {{ forloop.counter }}:</b> {{ l }}</div>{% endfor %}
+<div class="row">{% if ada_hint %}<button class="btn alt sm" name="aksi" value="hint">Tampilkan hint</button>{% endif %}{% if ada_langkah %}<button class="btn alt sm" name="aksi" value="langkah">Langkah berikutnya</button>{% endif %}<button class="btn alt sm" name="aksi" value="ulang">Ulangi</button></div>{% endif %}
+<p><button class="btn alt sm" name="aksi" value="tandai">{% if tanda %}★ Ditandai{% else %}☆ Tandai soal{% endif %}</button></p></form>
+{% if tampil %}<div class="final">Jawaban akhir<br><strong>{{ s.jawaban }}</strong></div><h3>Soal serupa</h3><ul class="qlist">{% for x in serupa %}<li><a href="{% url 'soal' x.pk %}">{{ x.teks|truncatechars:90 }}</a></li>{% empty %}<li>Belum ada.</li>{% endfor %}</ul>{% endif %}</article>{% endblock %}

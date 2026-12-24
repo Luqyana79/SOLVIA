@@ -1,0 +1,14 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Pembahasan Soal Statistika</title>
+<meta name="description" content="Latihan soal Statistika semester 1–2 dengan hint dan pembahasan bertahap.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='15'>Σ</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<style>@media(max-width:760px){#nav{display:flex;flex-direction:row}}.pre{white-space:pre-line}</style></head>
+<body><header class="bar"><a class="brand" href="/"><span class="sigma">Σ</span>Pembahasan Soal</a><nav id="nav">
+{% if user.is_authenticated %}<a href="{% url 'matkul' %}">Mata kuliah</a><a href="{% url 'progres' %}">Progres</a>{% if user.is_staff %}<a href="/admin/">Kelola konten</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Keluar</button></form>
+{% else %}<a href="{% url 'login' %}">Masuk</a><a href="{% url 'daftar' %}">Daftar</a>{% endif %}</nav></header>
+<main>{% for p in messages %}<p class="msg no">{{ p }}</p>{% endfor %}{% block isi %}{% endblock %}</main>
+<footer class="foot">Statistika semester 1–2 · <a href="{% url 'privasi' %}">Kebijakan Privasi</a></footer></body></html>

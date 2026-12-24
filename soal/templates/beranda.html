@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block isi %}<h1>Coba dulu. Lalu pahami prosesnya.</h1>
+<p class="muted">Soal → Coba → Hint → Pembahasan → Jawaban → Latihan</p><p><a class="btn" href="{% url 'matkul' %}">Mulai belajar</a></p>
+<div class="grid">{% for m in daftar %}<div class="card"><h3>{{ m }}</h3><p class="muted">Semester {{ m.semester }}</p></div>{% empty %}<p class="empty">Konten segera hadir.</p>{% endfor %}</div>{% endblock %}

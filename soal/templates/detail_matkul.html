@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block isi %}<h2>{{ m }}</h2>
+<form class="tools"><input name="q" value="{{ q }}" placeholder="Cari soal atau topik"><select name="tingkat"><option value="">Semua tingkat</option>{% for l in level %}<option {% if l == t %}selected{% endif %}>{{ l }}</option>{% endfor %}</select><button class="btn">Cari</button></form>
+{% regroup soal by topik as grup %}{% for g in grup %}<h3>{{ g.grouper.nama }} <a class="btn alt sm" href="{% url 'quiz' g.grouper.pk %}">Quiz topik</a></h3>
+{% if g.grouper.ringkasan %}<p class="pre muted">{{ g.grouper.ringkasan }}</p>{% endif %}
+<ul class="qlist">{% for s in g.list %}<li><a href="{% url 'soal' s.pk %}"><span class="t">{{ s.teks|truncatechars:90 }}</span><span class="tag {{ s.tingkat }}">{{ s.tingkat }}</span><span class="st {% if s.pk in selesai %}done{% endif %}">{% if s.pk in selesai %}Selesai{% else %}Belum{% endif %}</span></a></li>{% endfor %}</ul>
+{% empty %}<p class="empty">Tidak ada soal.</p>{% endfor %}{% endblock %}

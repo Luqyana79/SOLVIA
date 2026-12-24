@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block isi %}<h2>Progres belajar</h2><div class="card">{% for m, d, n in baris %}<p><b>{{ m }}</b>: {{ d }} dari {{ n }} soal</p><progress value="{{ d }}" max="{{ n }}"></progress>{% endfor %}</div>
+<h3>Soal ditandai</h3><ul class="qlist">{% for b in tanda %}<li><a href="{% url 'soal' b.soal.pk %}">{{ b.soal.teks|truncatechars:90 }}</a></li>{% empty %}<li>Belum ada.</li>{% endfor %}</ul>
+<h3>Hasil quiz</h3>{% for h in quiz %}<p>{{ h.waktu|date:"d M H:i" }} · {{ h.topik.nama }}: {{ h.skor }}/{{ h.total }}</p>{% empty %}<p>Belum ada.</p>{% endfor %}
+<h3>Riwayat</h3><div class="tw"><table>{% for p in riwayat %}<tr><td>{{ p.waktu|date:"d M H:i" }}</td><td>{{ p.soal.kode }}</td><td>{{ p.jawaban }}</td><td>{% if p.benar %}Benar{% else %}Salah{% endif %}</td></tr>{% empty %}<tr><td>Belum ada.</td></tr>{% endfor %}</table></div>
+{% if not user.is_staff %}<details><summary>Hapus akun dan semua data saya</summary><form method="post" action="{% url 'hapus_akun' %}">{% csrf_token %}<input type="password" name="sandi" placeholder="Kata sandi" required><button class="btn danger">Hapus permanen</button></form></details>{% endif %}{% endblock %}

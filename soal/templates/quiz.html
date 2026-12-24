@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block isi %}<h2>Quiz: {{ t.nama }}</h2>{% if skor is not None %}<p class="msg ok">Skor: {{ skor }} dari {{ soal|length }}</p>{% endif %}
+<form method="post">{% csrf_token %}{% for s in soal %}<div class="card"><label class="pre" for="s{{ s.pk }}">{{ forloop.counter }}. {{ s.teks }}</label><input id="s{{ s.pk }}" name="s{{ s.pk }}" value="{{ s.isi }}">
+{% if skor is not None %}<p><a href="{% url 'soal' s.pk %}">{% if s.ok %}Benar{% else %}Salah, pelajari soal ini{% endif %}</a></p>{% endif %}</div>{% endfor %}<p><button class="btn">Kirim jawaban</button></p></form>{% endblock %}

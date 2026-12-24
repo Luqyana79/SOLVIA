@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block isi %}<div class="card auth"><h2>Buat akun</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Daftar</button></form><p><a href="{% url 'privasi' %}">Kebijakan Privasi</a></p></div>{% endblock %}
